@@ -1,46 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="a_escola_dos_sabios">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>a_escola_dos_sabios</title>
-  <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle de Água</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e8f4fb;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      max-width: 360px;
+      margin: 30px auto;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .copos { font-size: 28px; margin: 16px 0; }
+    .barra {
+      background: #d6e9f5;
+      border-radius: 8px;
+      height: 20px;
+      overflow: hidden;
+    }
+    .progresso {
+      background: #3498db;
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    button:hover { background: #2980b9; }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div class="card">
+    <h1>Água de hoje</h1>
+    <div class="copos" id="contagem">0 / 8 copos</div>
+    <div class="barra"><div class="progresso" id="barra"></div></div>
+    <button onclick="adicionar()">+ Bebi um copo</button>
+    <button onclick="zerar()" style="background:#95a5a6">Zerar</button>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    const META = 8;
+    let copos = 0;
+
+    function atualizar() {
+      document.getElementById('contagem').textContent = copos + ' / ' + META + ' copos';
+      const porcentagem = Math.min((copos / META) * 100, 100);
+      document.getElementById('barra').style.width = porcentagem + '%';
+    }
+
+    function adicionar() {
+      copos++;
+      atualizar();
+    }
+
+    function zerar() {
+      copos = 0;
+      atualizar();
+    }
+  </script>
 </body>
 </html>
